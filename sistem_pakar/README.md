@@ -121,6 +121,29 @@ http://127.0.0.1:8000/
 4. Sistem akan menganalisis data menggunakan Forward Chaining.
 5. Hasil diagnosis dan rekomendasi akan ditampilkan pada halaman hasil.
 
+## Deploy ke Render
+
+1. Hubungkan repository GitHub `ProjectUasSistemCerdas` sebagai **Web Service**.
+2. Atur **Root Directory** ke `sistem_pakar`.
+3. Gunakan perintah berikut:
+
+   **Build Command**
+   ```bash
+   pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+   ```
+
+   **Start Command**
+   ```bash
+   gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+   ```
+
+4. Tambahkan environment variables:
+   - `SECRET_KEY`: buat nilai rahasia baru di Render.
+   - `DEBUG`: `False`.
+   - `ALLOWED_HOSTS`: `.onrender.com`.
+
+Static files disajikan menggunakan WhiteNoise. Aplikasi saat ini memakai SQLite; data pada filesystem Render tidak bersifat persisten. Gunakan PostgreSQL jika aplikasi perlu menyimpan data secara permanen.
+
 ## Teknologi yang Digunakan
 
 - **Bahasa Pemrograman:** Python
